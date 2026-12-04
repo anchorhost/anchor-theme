@@ -26,8 +26,16 @@ $accept  = implode( ',', array_merge( [ 'image/*' ], array_map( function ( $ext 
 
 $countries = function_exists( 'WC' ) ? WC()->countries->get_countries() : [ 'US' => 'United States' ];
 $country   = ! empty( $billing['country'] ) ? $billing['country'] : 'US';
+$open      = CaptainCore\AiRelay::open_project( $user_id );
 ?>
 <form class="relay-form" novalidate data-relay-form>
+
+	<?php if ( $open ) : ?>
+		<p class="relay-panel__text relay-form__open">
+			<?php echo esc_html( $relay['open']['text'] ); ?>
+			<a href="<?php echo esc_url( home_url( '/account/ai-relay/' . (int) $open->ai_relay_project_id ) ); ?>"><?php echo esc_html( $relay['open']['link'] ); ?></a>
+		</p>
+	<?php endif; ?>
 
 	<fieldset class="relay-modes">
 		<legend class="screen-reader-text"><?php esc_html_e( 'What are we building?', 'anchor-theme' ); ?></legend>

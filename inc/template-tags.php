@@ -287,7 +287,7 @@ function anchor_is_ai_relay_page() {
  * Which AI Relay panel to show. The intake itself lives in CaptainCore
  * Manager, so without it the page is explainer-only.
  *
- * @return string unavailable | gate | finish | open | form
+ * @return string unavailable | gate | finish | form
  */
 function anchor_ai_relay_view() {
 	if ( ! class_exists( 'CaptainCore\AiRelay' ) ) {
@@ -296,9 +296,7 @@ function anchor_ai_relay_view() {
 	if ( ! is_user_logged_in() ) {
 		return anchor_ai_relay_token() && CaptainCore\AiRelay::signup_pending( anchor_ai_relay_token() ) ? 'finish' : 'gate';
 	}
-	if ( CaptainCore\AiRelay::open_project( get_current_user_id() ) ) {
-		return 'open';
-	}
+	// A build in progress no longer blocks a new one: the form links to it.
 	return 'form';
 }
 

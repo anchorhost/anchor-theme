@@ -1775,8 +1775,8 @@ function anchor_ai_relay() {
 			'text'  => 'Last step. Then you are signed in and can send over your files.',
 		],
 		'open'    => [
-			'title' => 'Your build is in progress.',
-			'text'  => 'We have your files and will email you when the preview is ready. Add anything new, or reply to us, from your project page.',
+			'text' => 'You already have a build in progress. Add to it from your project page, or start another site below.',
+			'link' => 'Open your project',
 		],
 		'done'    => [
 			'title' => 'Got it. Your build is on its way.',
