@@ -3796,6 +3796,18 @@ a.fleet__name:hover {
 	color: var(--text-2);
 }
 
+.includes__item a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--border-strong);
+	text-underline-offset: 3px;
+}
+
+.includes__item a:hover {
+	color: var(--navy);
+	text-decoration-color: currentColor;
+}
+
 /* --- Plan builder (hosting plan calculator) --- */
 
 .builder {

@@ -51,6 +51,9 @@ function anchor_billing_cycles() {
 	] );
 }
 
+/**
+ * What every plan includes. An item is a label, or [ label, href ] to link it.
+ */
 function anchor_plan_includes() {
 	return apply_filters( 'anchor_plan_includes', [
 		'Automated updates',
@@ -59,7 +62,7 @@ function anchor_plan_includes() {
 		'Managed hosting',
 		'HTTPS everywhere',
 		'Free migration',
-		'Premium themes',
+		[ 'label' => 'AI Relay', 'href' => '/ai-relay/' ],
 		'Premium plugins',
 		'Personal support',
 	] );
@@ -1682,6 +1685,7 @@ function anchor_footer_columns() {
 			'title' => 'Hosting',
 			'links' => [
 				[ 'label' => 'Plans',                  'href' => home_url( '/plans/' ) ],
+				[ 'label' => 'AI Relay',               'href' => home_url( '/ai-relay/' ) ],
 				[ 'label' => 'Plan calculator',        'href' => home_url( '/hosting-plan-calculator/' ) ],
 				[ 'label' => 'For web professionals',  'href' => home_url( '/hosting-for-wordpress-professionals/' ) ],
 				[ 'label' => 'Recommendations',        'href' => home_url( '/recommendations/' ) ],

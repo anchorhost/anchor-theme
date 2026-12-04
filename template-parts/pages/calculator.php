@@ -210,7 +210,7 @@ $format_views = static function ( $v ) {
 						<?php foreach ( anchor_plan_includes() as $item ) : ?>
 							<div class="includes__item">
 								<span class="check"><?php echo anchor_icon( 'check', 15, 2.6 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-								<?php echo esc_html( $item ); ?>
+								<?php echo anchor_include_item( $item ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
 							</div>
 						<?php endforeach; ?>
 					</div>

@@ -346,6 +346,16 @@ function anchor_is_external_url( $url ) {
 }
 
 /**
+ * One anchor_plan_includes() item: a label, or a link when it has an href.
+ */
+function anchor_include_item( $item ) {
+	if ( is_array( $item ) ) {
+		return sprintf( '<a href="%s">%s</a>', esc_url( home_url( $item['href'] ) ), esc_html( $item['label'] ) );
+	}
+	return esc_html( $item );
+}
+
+/**
  * Footer column links — assigned menu if present, otherwise the defaults.
  */
 function anchor_footer_column( $location, $column ) {
