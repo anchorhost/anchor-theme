@@ -5,6 +5,26 @@ All notable changes to Anchor Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.16] — 2026-12-04
+
+### Changed
+
+- The AI Relay page is now a marketing page: AI Relay comes with every plan
+  and runs in the customer dashboard, so the signup form, card payment and
+  build steps are gone (with their Stripe and Turnstile scripts). The hero
+  says it is $0 extra, followed by what people ask for, an FAQ and a closing
+  call to action. Copy lives in `anchor_ai_relay()`.
+- Every plan's includes list "AI Relay" (linked to the page) in place of
+  "Premium themes", and the footer's Hosting column links to it.
+
+### Added
+
+- A working mockup of the dashboard's AI Relay screen on the AI Relay page
+  (`template-parts/pages/ai-relay/demo.php`, `assets/js/relay-demo.js`):
+  switch requests, pin, close, filter, reply with an @site picker, and a New
+  request form marked as a demo. Nothing leaves the page. It uses Austin's
+  own sites only.
+
 ## [1.0.15] — 2026-11-25
 
 ### Added
