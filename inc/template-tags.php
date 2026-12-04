@@ -42,6 +42,7 @@ function anchor_icon( $name, $size = 16, $stroke = 1.9 ) {
 		'host'     => '<path d="M4 21V7l8-4 8 4v14"></path><path d="M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"></path>',
 		'server'   => '<rect x="3" y="3" width="18" height="7" rx="2"></rect><rect x="3" y="14" width="18" height="7" rx="2"></rect><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"></path>',
 		'alert'    => '<path d="M12 3 2 20h20Z"></path><path d="M12 10v4M12 17h.01"></path>',
+		'arrow-right' => '<path d="M5 12h14M13 6l6 6-6 6"></path>',
 		'sparkle'  => '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"></path><path d="M19 16v4M17 18h4"></path>',
 		// Brand marks are filled shapes, so they override the stroke defaults.
 		'github' => '<path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>',
@@ -281,31 +282,6 @@ function anchor_is_calculator_page() {
 
 function anchor_is_ai_relay_page() {
 	return is_page() && 'ai-relay' === anchor_page_layout();
-}
-
-/**
- * Which AI Relay panel to show. The intake itself lives in CaptainCore
- * Manager, so without it the page is explainer-only.
- *
- * @return string unavailable | gate | finish | form
- */
-function anchor_ai_relay_view() {
-	if ( ! class_exists( 'CaptainCore\AiRelay' ) ) {
-		return 'unavailable';
-	}
-	if ( ! is_user_logged_in() ) {
-		return anchor_ai_relay_token() && CaptainCore\AiRelay::signup_pending( anchor_ai_relay_token() ) ? 'finish' : 'gate';
-	}
-	// A build in progress no longer blocks a new one: the form links to it.
-	return 'form';
-}
-
-/**
- * The signup token from the emailed link, if it is well formed.
- */
-function anchor_ai_relay_token() {
-	$token = isset( $_GET['relay_token'] ) ? (string) wp_unslash( $_GET['relay_token'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	return preg_match( '/^[a-f0-9]{64}$/', $token ) ? $token : '';
 }
 
 /**

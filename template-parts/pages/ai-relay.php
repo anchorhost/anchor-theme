@@ -1,14 +1,11 @@
 <?php
 /**
- * AI Relay page layout.
+ * AI Relay page layout: a marketing page. AI Relay comes with every Anchor
+ * hosting plan and runs inside the customer dashboard (CaptainCore Manager,
+ * /account/ai-relay/), so there is no form here.
  *
- * Hero with the three-step explainer → one panel picked by
- * anchor_ai_relay_view() (template-parts/pages/ai-relay/*.php) → FAQ.
- *
- * Signed-out visitors get the gate (sign in or create an account); the
- * intake form only renders for a signed-in user. CaptainCore Manager's
- * REST routes enforce the same thing server side. Card numbers only ever
- * go into Stripe's hosted field.
+ * Hero with the three-step explainer → dashboard mockup (ai-relay/demo.php)
+ * → editor content → what people ask for → FAQ → closing call to action. Copy lives in anchor_ai_relay().
  *
  * @package AnchorTheme
  */
@@ -33,20 +30,18 @@ $content = trim( get_the_content() );
 		<?php endif; ?>
 
 		<div class="relay-price">
-			<span class="relay-price__free"><?php esc_html_e( '$0 to try', 'anchor-theme' ); ?></span>
-			<span class="relay-price__then">
-				<?php
-				/* translators: 1: price, 2: term */
-				printf( esc_html__( 'then %1$s/%2$s hosting', 'anchor-theme' ), esc_html( anchor_money( $relay['price']['amount'] ) ), esc_html( $relay['price']['term'] ) );
-				?>
-			</span>
+			<span class="relay-price__free"><?php echo esc_html( $relay['price']['big'] ); ?></span>
+			<span class="relay-price__then"><?php echo esc_html( $relay['price']['then'] ); ?></span>
 			<span class="relay-price__note"><?php echo esc_html( $relay['price']['note'] ); ?></span>
 		</div>
 
-		<a class="btn btn--primary relay-hero__cta" href="#relay-start">
-			<?php echo anchor_icon( 'upload', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<?php esc_html_e( 'Start with your files', 'anchor-theme' ); ?>
-		</a>
+		<div class="relay-hero__ctas">
+			<a class="btn btn--primary" href="<?php echo esc_url( home_url( $relay['cta']['primary']['href'] ) ); ?>">
+				<?php echo anchor_icon( 'sparkle', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php echo esc_html( $relay['cta']['primary']['label'] ); ?>
+			</a>
+			<a class="btn btn--ghost" href="<?php echo esc_url( home_url( $relay['cta']['secondary']['href'] ) ); ?>"><?php echo esc_html( $relay['cta']['secondary']['label'] ); ?></a>
+		</div>
 	</div>
 
 	<ol class="relay-steps">
@@ -63,21 +58,36 @@ $content = trim( get_the_content() );
 
 </section>
 
+<?php get_template_part( 'template-parts/pages/ai-relay/demo', null, [ 'demo' => $relay['demo'] ] ); ?>
+
 <?php if ( $content ) : ?>
 	<div class="page-simple">
 		<div class="prose"><?php the_content(); ?></div>
 	</div>
 <?php endif; ?>
 
-<section class="relay" id="relay-start">
-	<?php get_template_part( 'template-parts/pages/ai-relay/' . anchor_ai_relay_view(), null, [ 'relay' => $relay ] ); ?>
+<?php if ( $relay['asks'] ) : ?>
+<section class="wrap section relay-asks">
+	<div class="section-head__narrow">
+		<div class="eyebrow"><?php echo esc_html( $relay['asks_head']['eyebrow'] ); ?></div>
+		<h2 class="section-title"><?php echo esc_html( $relay['asks_head']['title'] ); ?></h2>
+	</div>
+	<div class="info-grid relay-asks__grid">
+		<?php foreach ( $relay['asks'] as $ask ) : ?>
+			<div class="info-card">
+				<h3 class="info-card__title"><?php echo esc_html( $ask['title'] ); ?></h3>
+				<p class="info-card__text"><?php echo esc_html( $ask['text'] ); ?></p>
+			</div>
+		<?php endforeach; ?>
+	</div>
 </section>
+<?php endif; ?>
 
 <?php if ( $relay['faq'] ) : ?>
 <section class="wrap section section--faq relay-faq">
 	<div class="section-head__narrow">
 		<div class="eyebrow"><?php esc_html_e( 'The fine print', 'anchor-theme' ); ?></div>
-		<h2 class="section-title"><?php esc_html_e( 'Free to try means free to try.', 'anchor-theme' ); ?></h2>
+		<h2 class="section-title"><?php echo esc_html( $relay['faq_title'] ); ?></h2>
 	</div>
 	<div class="faq">
 		<?php foreach ( $relay['faq'] as $item ) : ?>
@@ -89,3 +99,16 @@ $content = trim( get_the_content() );
 	</div>
 </section>
 <?php endif; ?>
+
+<section class="cta relay-close">
+	<div class="cta__inner">
+		<div>
+			<h2 class="cta__title"><?php echo esc_html( $relay['close']['title'] ); ?></h2>
+			<p class="cta__text"><?php echo esc_html( $relay['close']['text'] ); ?></p>
+			<div class="cta__actions">
+				<a class="btn btn--primary" href="<?php echo esc_url( home_url( $relay['cta']['secondary']['href'] ) ); ?>"><?php echo esc_html( $relay['close']['button'] ); ?></a>
+				<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Talk to us', 'anchor-theme' ); ?></a>
+			</div>
+		</div>
+	</div>
+</section>
