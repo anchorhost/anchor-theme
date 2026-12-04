@@ -1749,17 +1749,18 @@ function anchor_ai_relay() {
 			],
 		],
 		// The dashboard mockup under the hero (template-parts/pages/ai-relay/demo.php).
-		// Sample people and sites only, the same ones the dashboard's design uses.
+		// Austin's own sites only, and the customer is "You": never a made-up
+		// domain or person, which may turn out to be real.
 		'demo'      => [
 			'eyebrow'  => 'In your dashboard',
 			'title'    => 'A request is a conversation.',
 			'lede'     => 'Every ask gets its own thread with your files, our replies and where it stands. Mention a site with @ and we know exactly where to look.',
 			'url'      => 'anchor.host/account/ai-relay',
 			'requests' => [
-				[ 'title' => 'Class schedule page', 'preview' => 'On it. Here is a first pass at /schedule.', 'site' => 'harborlightyoga.com', 'state' => 'working', 'when' => '2h', 'active' => true ],
-				[ 'title' => 'Homepage refresh', 'preview' => 'Ongoing: next up is the gallery.', 'site' => 'bloomandbranch.com', 'state' => 'answered', 'when' => 'Mon', 'pinned' => true ],
-				[ 'title' => 'New menu photos', 'preview' => 'All 14 photos are up. Have a look.', 'site' => 'cascadecoffeeroasters.com', 'state' => 'answered', 'when' => 'Fri' ],
-				[ 'title' => 'Newsletter signup in the footer', 'preview' => 'Done and tested.', 'site' => 'harborlightyoga.com', 'state' => 'closed', 'when' => 'Oct 2' ],
+				[ 'title' => 'Release notes page', 'preview' => 'On it. Here is a first pass at /changelog.', 'site' => 'cove.run', 'state' => 'working', 'when' => '2h', 'active' => true ],
+				[ 'title' => 'Homepage refresh', 'preview' => 'Ongoing: next up is the screenshots.', 'site' => 'groddleafternoon.com', 'state' => 'answered', 'when' => 'Mon', 'pinned' => true ],
+				[ 'title' => 'New product screenshots', 'preview' => 'All 12 screenshots are up. Have a look.', 'site' => 'minnadmin.com', 'state' => 'answered', 'when' => 'Fri' ],
+				[ 'title' => 'Newsletter signup in the footer', 'preview' => 'Done and tested.', 'site' => 'austinginder.com', 'state' => 'closed', 'when' => 'Oct 2' ],
 			],
 			'states'   => [
 				'open'     => 'Open',
@@ -1768,17 +1769,17 @@ function anchor_ai_relay() {
 				'closed'   => 'Closed',
 			],
 			'thread'   => [
-				'subject'  => 'Class schedule page',
-				'meta'     => 'harborlightyoga.com · started today',
+				'subject'  => 'Release notes page',
+				'meta'     => 'cove.run · started today',
 				'state'    => 'working',
 				'messages' => [
-					[ 'kind' => 'customer', 'name' => 'Kara Mendez', 'time' => '9:41 AM', 'text' => 'Could we add a class schedule page to @harborlightyoga.com? Same look as the home page. The schedule is in the PDF.', 'file' => 'spring-schedule.pdf' ],
+					[ 'kind' => 'customer', 'name' => 'You', 'time' => '9:41 AM', 'text' => 'Could we add a release notes page to @cove.run? Same look as the home page. The notes are in the attached file.', 'file' => 'release-notes.md' ],
 					[ 'kind' => 'event', 'text' => 'Austin is working on it · 10:02 AM' ],
-					[ 'kind' => 'staff', 'name' => 'Austin', 'time' => '11:20 AM', 'text' => 'On it. Here is a first pass at /schedule. Each class links to your booking form. Want the Saturday workshops on there too?', 'file' => 'schedule-preview.png' ],
-					[ 'kind' => 'customer', 'name' => 'Kara Mendez', 'time' => '11:34 AM', 'text' => 'Love it. Yes please, and could the heading say Spring Schedule?' ],
+					[ 'kind' => 'staff', 'name' => 'Austin', 'time' => '11:20 AM', 'text' => 'On it. Here is a first pass at /changelog. Each release links to its download. Want the older releases on there too?', 'file' => 'changelog-preview.png' ],
+					[ 'kind' => 'customer', 'name' => 'You', 'time' => '11:34 AM', 'text' => 'Love it. Yes please, and could the heading say Release Notes?' ],
 				],
-				'draft'    => 'Same footer on @bl',
-				'picks'    => [ 'bloomandbranch.com', 'harborlightyoga.com' ],
+				'draft'    => 'Same footer on @c',
+				'picks'    => [ 'captaincore.io', 'cove.run' ],
 			],
 		],
 		'asks_head' => [

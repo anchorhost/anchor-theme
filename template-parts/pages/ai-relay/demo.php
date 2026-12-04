@@ -1,7 +1,7 @@
 <?php
 /**
  * AI Relay page: a static HTML mockup of the AI Relay screen in the customer
- * dashboard. Illustrative only (sample people and sites from
+ * dashboard. Illustrative only (Austin's own sites, the customer shown as You, from
  * anchor_ai_relay()['demo']), so the whole window is one labelled image to
  * assistive tech.
  *
