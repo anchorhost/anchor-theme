@@ -6386,6 +6386,9 @@ a.tool-card__note:hover {
 
 .relay-demo__new {
 	flex: none;
+	border: 0;
+	font-family: inherit;
+	cursor: pointer;
 	font-size: 12.5px;
 	font-weight: 700;
 	color: var(--on-navy);
@@ -6403,8 +6406,12 @@ a.tool-card__note:hover {
 	background: var(--surface-3);
 }
 
-.relay-demo__seg span {
+.relay-demo__seg button {
 	flex: 1;
+	border: 0;
+	background: transparent;
+	font-family: inherit;
+	cursor: pointer;
 	text-align: center;
 	font-size: 12.5px;
 	font-weight: 500;
@@ -6413,19 +6420,44 @@ a.tool-card__note:hover {
 	border-radius: 7px;
 }
 
-.relay-demo__seg span.is-on {
+.relay-demo__seg button.is-on {
 	background: var(--surface);
 	color: var(--text);
 	box-shadow: 0 1px 2px var(--shadow);
 }
 
+.relay-demo__rows {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
 .relay-demo__row {
+	display: block;
+	width: 100%;
+	text-align: left;
+	font: inherit;
+	color: var(--text);
+	background: transparent;
 	padding: 11px 12px;
 	border-radius: 10px;
 	border: 1px solid transparent;
+	cursor: pointer;
 }
 
-.relay-demo__row.is-active {
+.relay-demo__row:hover {
+	background: var(--surface-3);
+}
+
+.relay-demo__row[hidden],
+.relay-demo__chip[hidden],
+.relay-demo__pane[hidden],
+.relay-demo__composer[hidden] {
+	display: none;
+}
+
+.relay-demo__row.is-active,
+.relay-demo__row.is-active:hover {
 	background: var(--surface);
 	border-color: var(--border);
 	box-shadow: 0 1px 3px var(--shadow);
@@ -6454,6 +6486,7 @@ a.tool-card__note:hover {
 }
 
 .relay-demo__preview {
+	display: block;
 	margin-top: 3px;
 	font-size: 12.5px;
 	color: var(--text-2);
@@ -6503,6 +6536,21 @@ a.tool-card__note:hover {
 	min-width: 0;
 }
 
+.relay-demo__pane {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.relay-demo__tag {
+	margin-left: auto;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--text-3);
+	white-space: nowrap;
+}
+
 .relay-demo__head {
 	display: flex;
 	align-items: center;
@@ -6525,14 +6573,38 @@ a.tool-card__note:hover {
 	letter-spacing: -.01em;
 }
 
+.relay-demo__subjtext {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
 .relay-demo__btn {
 	flex: none;
+	font-family: inherit;
 	font-size: 12.5px;
 	font-weight: 500;
+	color: var(--text);
 	padding: 6px 11px;
 	border: 1px solid var(--border);
 	border-radius: 8px;
 	background: var(--surface);
+	cursor: pointer;
+}
+
+.relay-demo__btn:hover {
+	border-color: var(--border-strong);
+}
+
+.relay-demo__btn[aria-pressed="true"] {
+	background: var(--navy-soft);
+	border-color: transparent;
+	color: var(--navy);
+}
+
+.relay-demo__new.is-on {
+	box-shadow: 0 0 0 3px var(--navy-soft);
 }
 
 .relay-demo__msgs {
@@ -6542,6 +6614,9 @@ a.tool-card__note:hover {
 	gap: 16px;
 	/* Room at the bottom for the open @ picker. */
 	padding: 20px 24px 104px;
+	/* Sent messages scroll inside the window rather than growing it. */
+	max-height: 560px;
+	overflow-y: auto;
 }
 
 .relay-demo__msg {
@@ -6603,11 +6678,21 @@ a.tool-card__note:hover {
 	padding: 0 3px;
 }
 
+.relay-demo__files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.relay-demo__files:empty {
+	display: none;
+}
+
 .relay-demo__file {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	margin-top: 8px;
 	font-size: 12.5px;
 	color: var(--text-2);
 	border: 1px solid var(--border);
@@ -6630,6 +6715,7 @@ a.tool-card__note:hover {
 
 .relay-demo__picker {
 	position: absolute;
+	z-index: 2;
 	left: 40px;
 	bottom: calc(100% - 4px);
 	min-width: 240px;
@@ -6679,41 +6765,46 @@ a.tool-card__note:hover {
 	background: var(--surface);
 }
 
-.relay-demo__typed {
+.relay-demo__box:focus-within {
+	border-color: var(--navy);
+	box-shadow: 0 0 0 3px var(--navy-soft);
+}
+
+.relay-demo__input {
 	flex: 1;
+	min-width: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	font: inherit;
 	font-size: 14.5px;
 	color: var(--text);
+	padding: 6px 0;
 }
 
-.relay-demo__caret {
-	display: inline-block;
-	width: 1.5px;
-	height: 1.1em;
-	margin-left: 1px;
-	vertical-align: -3px;
-	background: var(--text);
-	animation: relay-caret 1.1s steps(1) infinite;
+.relay-demo__picker[hidden] {
+	display: none;
 }
 
-@keyframes relay-caret {
-	50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.relay-demo__caret {
-		animation: none;
-	}
+.relay-demo__pick {
+	cursor: pointer;
 }
 
 .relay-demo__send {
 	flex: none;
 	width: 34px;
 	height: 34px;
+	border: 0;
 	border-radius: 9px;
 	display: grid;
 	place-items: center;
 	background: var(--navy);
 	color: var(--on-navy);
+	cursor: pointer;
+}
+
+.relay-demo__send:hover {
+	background: var(--navy-hover);
 }
 
 .relay-demo__hint {
@@ -6722,13 +6813,177 @@ a.tool-card__note:hover {
 	color: var(--text-3);
 }
 
+/* New request form (a demo: relay-demo.js keeps it on the page). */
+.relay-demo__form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 18px 24px 22px;
+	max-width: 620px;
+}
+
+.relay-demo__banner {
+	font-size: 13.5px;
+	line-height: 1.5;
+	padding: 10px 14px;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--warn) 14%, transparent);
+	border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+	color: color-mix(in srgb, var(--warn) 55%, var(--text));
+}
+
+.relay-demo__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.relay-demo__field > span,
+.relay-demo__field > label {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.relay-demo__field em {
+	font-style: normal;
+	font-weight: 400;
+	color: var(--text-3);
+}
+
+.relay-demo__field--mention {
+	position: relative;
+}
+
+.relay-demo__field select,
+.relay-demo__field input[type="text"],
+.relay-demo__field textarea {
+	font: inherit;
+	font-size: 14.5px;
+	color: var(--text);
+	background: var(--surface);
+	border: 1px solid var(--border-strong);
+	border-radius: 10px;
+	padding: 9px 12px;
+	outline: 0;
+}
+
+.relay-demo__field textarea {
+	resize: vertical;
+	min-height: 96px;
+	line-height: 1.5;
+}
+
+.relay-demo__field select:focus,
+.relay-demo__field input[type="text"]:focus,
+.relay-demo__field textarea:focus {
+	border-color: var(--navy);
+	box-shadow: 0 0 0 3px var(--navy-soft);
+}
+
+.relay-demo__field .is-invalid {
+	border-color: var(--bad);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 18%, transparent);
+}
+
+.relay-demo__picker--below {
+	top: 100%;
+	bottom: auto;
+	left: 12px;
+	margin-top: 4px;
+}
+
+.relay-demo__attachrow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.relay-demo__attachrow .relay-demo__files {
+	margin-top: 0;
+}
+
+.relay-demo__attach {
+	position: relative;
+	font-size: 13px;
+	font-weight: 500;
+	padding: 7px 12px;
+	border: 1px dashed var(--border-strong);
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.relay-demo__attach:focus-within {
+	border-color: var(--navy);
+}
+
+.relay-demo__attach input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+.relay-demo__actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.relay-demo__primary {
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--on-navy);
+	background: var(--navy);
+	border: 0;
+	border-radius: 9px;
+	padding: 9px 16px;
+	cursor: pointer;
+}
+
+.relay-demo__primary:hover {
+	background: var(--navy-hover);
+}
+
+.relay-demo__actions .relay-demo__btn {
+	font-size: 14px;
+	padding: 8px 14px;
+}
+
 @media (max-width: 860px) {
 	.relay-demo__body {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
+	/* The request list becomes a strip above the thread. */
 	.relay-demo__list {
+		border-right: 0;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.relay-demo__rows {
+		flex-direction: row;
+		overflow-x: auto;
+		padding-bottom: 4px;
+	}
+
+	.relay-demo__row {
+		flex: 0 0 240px;
+		width: 240px;
+		min-width: 0;
+	}
+
+	.relay-demo__body {
+		min-height: 0;
+	}
+
+	.relay-demo__tag {
 		display: none;
+	}
+
+	.relay-demo__form {
+		padding: 16px;
 	}
 
 	.relay-demo__msgs {

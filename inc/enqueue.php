@@ -78,6 +78,17 @@ add_action( 'wp_enqueue_scripts', function () {
 		] );
 	}
 
+	// The AI Relay page's dashboard mockup: a working @site picker and send.
+	if ( anchor_is_ai_relay_page() ) {
+		wp_enqueue_script(
+			'anchor-relay-demo',
+			ANCHOR_THEME_URI . '/assets/js/relay-demo.js',
+			[],
+			ANCHOR_THEME_VERSION,
+			true
+		);
+	}
+
 	if ( anchor_is_calculator_page() ) {
 		wp_enqueue_script(
 			'anchor-plan-builder',

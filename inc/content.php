@@ -1754,13 +1754,62 @@ function anchor_ai_relay() {
 		'demo'      => [
 			'eyebrow'  => 'In your dashboard',
 			'title'    => 'A request is a conversation.',
-			'lede'     => 'Every ask gets its own thread with your files, our replies and where it stands. Mention a site with @ and we know exactly where to look.',
+			'lede'     => 'Every ask gets its own thread with your files, our replies and where it stands. Mention a site with @ and we know exactly where to look. Go ahead, try it.',
 			'url'      => 'anchor.host/account/ai-relay',
+			// Each request is a full thread; the first one opens on load.
 			'requests' => [
-				[ 'title' => 'Release notes page', 'preview' => 'On it. Here is a first pass at /changelog.', 'site' => 'cove.run', 'state' => 'working', 'when' => '2h', 'active' => true ],
-				[ 'title' => 'Homepage refresh', 'preview' => 'Ongoing: next up is the screenshots.', 'site' => 'groddleafternoon.com', 'state' => 'answered', 'when' => 'Mon', 'pinned' => true ],
-				[ 'title' => 'New product screenshots', 'preview' => 'All 12 screenshots are up. Have a look.', 'site' => 'minnadmin.com', 'state' => 'answered', 'when' => 'Fri' ],
-				[ 'title' => 'Newsletter signup in the footer', 'preview' => 'Done and tested.', 'site' => 'austinginder.com', 'state' => 'closed', 'when' => 'Oct 2' ],
+				[
+					'title'    => 'Release notes page',
+					'site'     => 'cove.run',
+					'state'    => 'working',
+					'when'     => '2h',
+					'started'  => 'started today',
+					'messages' => [
+						[ 'kind' => 'customer', 'time' => '9:41 AM', 'text' => 'Could we add a release notes page to @cove.run? Same look as the home page. The notes are in the attached file.', 'file' => 'release-notes.md' ],
+						[ 'kind' => 'event', 'text' => 'Austin is working on it · 10:02 AM' ],
+						[ 'kind' => 'staff', 'time' => '11:20 AM', 'text' => 'On it. Here is a first pass at /changelog. Each release links to its download. Want the older releases on there too?', 'file' => 'changelog-preview.png' ],
+						[ 'kind' => 'customer', 'time' => '11:34 AM', 'text' => 'Love it. Yes please, and could the heading say Release Notes?' ],
+					],
+				],
+				[
+					'title'    => 'Homepage refresh',
+					'site'     => 'groddleafternoon.com',
+					'state'    => 'answered',
+					'when'     => 'Mon',
+					'started'  => 'started Nov 3',
+					'pinned'   => true,
+					'messages' => [
+						[ 'kind' => 'customer', 'time' => 'Nov 3', 'text' => 'Could the @groddleafternoon.com homepage feel more like the game? Bigger art, fewer words.', 'file' => 'homepage-ideas.pdf' ],
+						[ 'kind' => 'staff', 'time' => 'Nov 4', 'text' => 'Here is a first pass: a full-width hero with the forest art and three short sections. Have a look and tell me what to change.', 'file' => 'homepage-v1.png' ],
+						[ 'kind' => 'event', 'text' => 'Pinned by you · Nov 4' ],
+						[ 'kind' => 'customer', 'time' => 'Nov 6', 'text' => 'Perfect. Can we keep going with a screenshots section after this?' ],
+						[ 'kind' => 'staff', 'time' => 'Mon', 'text' => 'The hero and sections are live. Ongoing: next up is the screenshots.' ],
+					],
+				],
+				[
+					'title'    => 'New product screenshots',
+					'site'     => 'minnadmin.com',
+					'state'    => 'answered',
+					'when'     => 'Fri',
+					'started'  => 'started Thursday',
+					'messages' => [
+						[ 'kind' => 'customer', 'time' => 'Thu', 'text' => 'Could you swap the screenshots on @minnadmin.com for ones from the latest release? Dark mode too if you can.' ],
+						[ 'kind' => 'event', 'text' => 'Austin is working on it · Thu' ],
+						[ 'kind' => 'staff', 'time' => 'Fri', 'text' => 'All 12 screenshots are up. Have a look. Light and dark both switch with the page.', 'file' => 'screenshots.zip' ],
+					],
+				],
+				[
+					'title'    => 'Newsletter signup in the footer',
+					'site'     => 'austinginder.com',
+					'state'    => 'closed',
+					'when'     => 'Oct 2',
+					'started'  => 'started Sep 30',
+					'messages' => [
+						[ 'kind' => 'customer', 'time' => 'Sep 30', 'text' => 'Can we add a newsletter signup to the footer on @austinginder.com?' ],
+						[ 'kind' => 'staff', 'time' => 'Oct 2', 'text' => 'Done and tested. New signups land in your list.' ],
+						[ 'kind' => 'event', 'text' => 'Closed by Austin · Oct 2' ],
+					],
+				],
 			],
 			'states'   => [
 				'open'     => 'Open',
@@ -1768,18 +1817,16 @@ function anchor_ai_relay() {
 				'answered' => 'Answered',
 				'closed'   => 'Closed',
 			],
-			'thread'   => [
-				'subject'  => 'Release notes page',
-				'meta'     => 'cove.run · started today',
-				'state'    => 'working',
-				'messages' => [
-					[ 'kind' => 'customer', 'name' => 'You', 'time' => '9:41 AM', 'text' => 'Could we add a release notes page to @cove.run? Same look as the home page. The notes are in the attached file.', 'file' => 'release-notes.md' ],
-					[ 'kind' => 'event', 'text' => 'Austin is working on it · 10:02 AM' ],
-					[ 'kind' => 'staff', 'name' => 'Austin', 'time' => '11:20 AM', 'text' => 'On it. Here is a first pass at /changelog. Each release links to its download. Want the older releases on there too?', 'file' => 'changelog-preview.png' ],
-					[ 'kind' => 'customer', 'name' => 'You', 'time' => '11:34 AM', 'text' => 'Love it. Yes please, and could the heading say Release Notes?' ],
-				],
-				'draft'    => 'Same footer on @c',
-				'picks'    => [ 'captaincore.io', 'cove.run' ],
+			'staff'    => 'Austin',
+			'draft'    => 'Same footer on @c',
+			// Everything the @ picker and the site menu offer.
+			'sites'    => [ 'austinginder.com', 'breakwater.run', 'captaincore.io', 'cove.run', 'disembark.host', 'groddleafternoon.com', 'minnadmin.com' ],
+			'hint'     => 'Try it: type @ to mention a site. Enter sends.',
+			'sent'     => 'Demo only, nothing was sent. In your dashboard this goes to our team, and we reply within a day.',
+			'new'      => [
+				'title'  => 'New request',
+				'banner' => 'This is a demo. Nothing you type here is sent anywhere. Sign in to your dashboard to send a real request.',
+				'intro'  => 'Tell us what you want built or changed. Pick the site, or mention one with @.',
 			],
 		],
 		'asks_head' => [
