@@ -42,6 +42,9 @@ function anchor_icon( $name, $size = 16, $stroke = 1.9 ) {
 		'host'     => '<path d="M4 21V7l8-4 8 4v14"></path><path d="M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"></path>',
 		'server'   => '<rect x="3" y="3" width="18" height="7" rx="2"></rect><rect x="3" y="14" width="18" height="7" rx="2"></rect><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"></path>',
 		'alert'    => '<path d="M12 3 2 20h20Z"></path><path d="M12 10v4M12 17h.01"></path>',
+		'mail'     => '<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 7.5 8.5 6 8.5-6"></path>',
+		'chat'     => '<path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"></path>',
+		'two-way'  => '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"></path>',
 		'arrow-right' => '<path d="M5 12h14M13 6l6 6-6 6"></path>',
 		'sparkle'  => '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"></path><path d="M19 16v4M17 18h4"></path>',
 		// Brand marks are filled shapes, so they override the stroke defaults.
@@ -258,6 +261,7 @@ function anchor_page_layout( $post = null ) {
 			'why-smaller-is-better'   => 'why-smaller',
 			'why-smaller'             => 'why-smaller',
 			'smaller'                 => 'why-smaller',
+			'email'                   => 'email',
 			'recommendations'         => 'recommendations',
 			'ai-relay'                => 'ai-relay',
 		];

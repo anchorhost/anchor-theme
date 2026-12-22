@@ -21,7 +21,8 @@ function anchor_palette_commands() {
 	$nav = [];
 	foreach ( [
 		[ 'Home',          home_url( '/' ),          'home start' ],
-		[ 'FAQ',           home_url( '/#faq' ),      'faq questions email fastmail' ],
+		[ 'FAQ',           home_url( '/#faq' ),      'faq questions' ],
+		[ 'Email',         home_url( '/email/' ),    'email forwarding fastmail google workspace mailgun mailbox inbox' ],
 		[ 'Hosting plans', home_url( '/plans/' ),    'plans pricing cost' ],
 		[ 'Plan calculator', home_url( '/hosting-plan-calculator/' ), 'calculator build custom plan estimate' ],
 		[ 'Blog',          home_url( '/blog/' ),     'blog posts writing' ],

@@ -7025,6 +7025,417 @@ a.tool-card__note:hover {
 	padding-bottom: 96px;
 }
 
+/* --- Email (template-parts/pages/email.php) --- */
+
+.email-hero > div {
+	max-width: 760px;
+}
+
+.email-routes {
+	padding-top: 52px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.email-route {
+	display: grid;
+	grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+	gap: 40px;
+	align-items: center;
+	padding: 30px 32px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	box-shadow: 0 1px 2px var(--shadow);
+	scroll-margin-top: calc(96px + var(--admin-bar-h));
+}
+
+.email-route__price {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--text-3);
+}
+
+.email-route__price--good {
+	color: var(--good);
+}
+
+.email-route__title {
+	margin-top: 4px;
+	font-size: 24px;
+	line-height: 1.2;
+	letter-spacing: -.022em;
+	font-weight: 800;
+}
+
+.email-route__text {
+	margin-top: 10px;
+	font-size: 15.5px;
+	line-height: 1.6;
+	color: var(--text-2);
+}
+
+.email-route__text a,
+.email-steps a {
+	color: var(--navy);
+}
+
+.email-flow {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+	gap: 12px;
+	align-items: center;
+}
+
+.email-flow__node {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 18px 10px;
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	text-align: center;
+}
+
+.email-flow__node--anchor {
+	background: var(--navy-soft);
+	border-color: color-mix(in srgb, var(--navy) 35%, transparent);
+}
+
+.email-flow__icon {
+	display: grid;
+	color: var(--text-3);
+}
+
+.email-flow__node--anchor .email-flow__icon {
+	color: var(--navy);
+}
+
+.email-flow__name {
+	margin-top: 10px;
+	font-size: 14.5px;
+	line-height: 1.35;
+	font-weight: 700;
+}
+
+.email-flow__sub {
+	margin-top: 3px;
+	font-size: 13.5px;
+	line-height: 1.4;
+	color: var(--text-2);
+	overflow-wrap: anywhere;
+}
+
+.email-flow__link {
+	display: grid;
+	color: var(--text-3);
+}
+
+.email-route__note {
+	margin-top: 14px;
+	font-size: 14.5px;
+	line-height: 1.55;
+	color: var(--text-2);
+}
+
+.email-section {
+	padding-top: 84px;
+	padding-bottom: 0;
+}
+
+.email-scope {
+	margin-top: 32px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 20px;
+}
+
+.email-scope__list {
+	list-style: none;
+	margin: 18px 0 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.email-scope__list li {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 12px;
+	font-size: 15.5px;
+	line-height: 1.55;
+	color: var(--text-2);
+}
+
+.email-scope__list strong {
+	color: var(--text);
+}
+
+.email-scope__mark {
+	padding-top: 4px;
+	color: var(--good);
+}
+
+.email-scope__card--dont .email-scope__mark {
+	color: var(--bad);
+}
+
+.email-diy {
+	margin-top: 32px;
+	display: grid;
+	grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+	gap: 40px;
+	align-items: center;
+}
+
+/* Static copy of the dashboard's Email forwarding tab. */
+.email-dash__body {
+	padding: 22px 24px 26px;
+}
+
+.email-dash__domain {
+	font-size: 19px;
+	font-weight: 700;
+	letter-spacing: -.015em;
+}
+
+.email-dash__tabs {
+	margin-top: 14px;
+	display: flex;
+	gap: 20px;
+	border-bottom: 1px solid var(--border);
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text-3);
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.email-dash__tabs span {
+	padding-bottom: 10px;
+	border-bottom: 2px solid transparent;
+}
+
+.email-dash__tabs .is-active {
+	color: var(--navy);
+	border-bottom-color: var(--navy);
+}
+
+.email-dash__list {
+	margin-top: 18px;
+	border: 1px solid var(--border);
+	border-radius: 13px;
+	overflow: hidden;
+}
+
+.email-dash__row {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 13px 16px;
+	border-bottom: 1px solid var(--border);
+	font-size: 13px;
+}
+
+.email-dash__route {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	overflow-wrap: anywhere;
+}
+
+.email-dash__to {
+	color: var(--text-2);
+}
+
+.email-dash__status {
+	font-weight: 600;
+	color: var(--good);
+}
+
+.email-dash__edit {
+	font-weight: 600;
+	color: var(--navy);
+}
+
+.email-dash__add {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 16px;
+	background: var(--surface-2);
+	font-size: 13px;
+	color: var(--text-2);
+}
+
+.email-dash__field {
+	padding: 7px 10px;
+	background: var(--surface);
+	border: 1px solid var(--border-strong);
+	border-radius: 7px;
+	color: var(--text);
+}
+
+.email-dash__field--wide {
+	flex: 1;
+	min-width: 0;
+}
+
+.email-dash__btn {
+	padding: 7px 13px;
+	border-radius: 7px;
+	background: var(--navy);
+	color: var(--on-navy);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.email-diy__steps {
+	list-style: none;
+	counter-reset: email-step;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.email-diy__steps li {
+	counter-increment: email-step;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 14px;
+}
+
+.email-diy__steps li::before {
+	content: counter(email-step);
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--navy-soft);
+	color: var(--navy);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.email-diy__steps strong {
+	display: block;
+	padding-top: 2px;
+	font-size: 16px;
+}
+
+.email-diy__steps p {
+	margin-top: 4px;
+	font-size: 14.8px;
+	line-height: 1.6;
+	color: var(--text-2);
+}
+
+.email-chat {
+	margin-top: 32px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px 32px;
+	padding: 26px 30px;
+	background: var(--navy-soft);
+	border: 1px solid color-mix(in srgb, var(--navy) 35%, transparent);
+	border-radius: var(--radius-lg);
+}
+
+.email-chat > div {
+	flex: 1 1 340px;
+}
+
+.email-chat__title {
+	font-size: 19px;
+	font-weight: 700;
+	letter-spacing: -.015em;
+}
+
+.email-chat__text {
+	margin-top: 6px;
+	max-width: 58ch;
+	font-size: 15.5px;
+	line-height: 1.6;
+	color: var(--text-2);
+}
+
+.email-steps {
+	list-style: none;
+	margin: 32px 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+	gap: 20px;
+}
+
+.email-steps__who {
+	margin-bottom: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text-3);
+}
+
+.email-faq {
+	padding-top: 84px;
+	padding-bottom: 96px;
+}
+
+@media (max-width: 900px) {
+	.email-diy {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.email-route {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+	}
+}
+
+@media (max-width: 640px) {
+	.email-dash__body {
+		padding: 18px 14px;
+	}
+
+	.email-dash__tabs {
+		gap: 14px;
+		font-size: 13px;
+	}
+
+	.email-dash__field--wide {
+		flex-basis: 100%;
+	}
+
+	.email-route {
+		padding: 24px 20px;
+	}
+
+	.email-flow {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+
+	.email-flow__link {
+		justify-content: center;
+		transform: rotate(90deg);
+	}
+}
+
 /* ==========================================================================
    12. Footer
    ========================================================================== */

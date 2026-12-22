@@ -953,7 +953,7 @@ function anchor_faq() {
 		'items'   => [
 			[
 				'q' => 'Do you provide email hosting?',
-				'a' => 'We don\'t host mailboxes. WordPress hosting and inbox email are different jobs, and mixing them usually makes both worse. We recommend <a href="https://join.fastmail.com/9713c1ff" target="_blank" rel="noopener sponsored">Fastmail</a> for you@yourdomain.com. See <a href="https://www.fastmail.com/pricing/" target="_blank" rel="noopener">their pricing</a> for current plans. Outbound WordPress mail (form notifications, password resets) is configured with the site.',
+				'a' => 'We don\'t host mailboxes, but we do help with email. Forwarding is free, so info@yourdomain.com can go to an inbox you already have. If you want a real email account, pick any provider and we\'ll help you set it up. We recommend <a href="https://join.fastmail.com/9713c1ff" target="_blank" rel="noopener sponsored">Fastmail</a>. Email sent by your website goes out through Mailgun, included with your hosting. <a href="' . home_url( '/email/' ) . '">See what we do and don\'t do for email</a>.',
 			],
 			[
 				'q' => 'Who answers when I write in?',
@@ -1687,6 +1687,7 @@ function anchor_footer_columns() {
 				[ 'label' => 'Plans',                  'href' => home_url( '/plans/' ) ],
 				[ 'label' => 'AI Relay',               'href' => home_url( '/ai-relay/' ) ],
 				[ 'label' => 'Plan calculator',        'href' => home_url( '/hosting-plan-calculator/' ) ],
+				[ 'label' => 'Email',                  'href' => home_url( '/email/' ) ],
 				[ 'label' => 'For web professionals',  'href' => home_url( '/hosting-for-wordpress-professionals/' ) ],
 				[ 'label' => 'Recommendations',        'href' => home_url( '/recommendations/' ) ],
 				[ 'label' => 'Tech stack',             'href' => home_url( '/tech-stack/' ) ],
@@ -1715,6 +1716,173 @@ function anchor_footer_columns() {
 				[ 'label' => 'Terms',          'href' => home_url( '/terms/' ) ],
 				[ 'label' => 'Privacy',        'href' => home_url( '/privacy/' ) ],
 			],
+		],
+	] );
+}
+
+/**
+ * Email page (template-parts/pages/email.php): what Anchor Hosting does and
+ * does not do for email. Agencies send this link to clients, so it assumes no
+ * technical background.
+ *
+ * Forwarding and an email provider cannot share a domain: turning forwarding
+ * on replaces the domain's MX records (Domain::activate_email_forwarding() in
+ * CaptainCore Manager). Keep the copy saying "one or the other".
+ */
+function anchor_email() {
+	$fastmail = '<a href="https://join.fastmail.com/9713c1ff" target="_blank" rel="noopener sponsored">Fastmail</a>';
+	return apply_filters( 'anchor_email', [
+		'eyebrow' => 'Email',
+		'lede'    => 'We don\'t host mailboxes. We do forward email for free, help you set up email accounts with a provider you pick, and handle the email your website sends.',
+		// `anchor` marks the step Anchor Hosting runs.
+		'routes'  => [
+			[
+				'id'      => 'forwarding',
+				'price'   => 'Free',
+				'tone'    => 'good',
+				'title'   => 'Email forwarding',
+				'text'    => 'An address at your domain that delivers to an inbox you already have.',
+				'two_way' => false,
+				'flow'    => [
+					[ 'icon' => 'at', 'name' => 'Someone writes to', 'sub' => 'info@yourdomain.com' ],
+					[ 'icon' => 'anchor', 'name' => 'Anchor Hosting', 'sub' => 'forwards it', 'anchor' => true ],
+					[ 'icon' => 'mail', 'name' => 'Your current inbox', 'sub' => 'you@gmail.com' ],
+				],
+				'note'    => 'Receiving only. When you reply, people see your Gmail address.',
+			],
+			[
+				'id'      => 'accounts',
+				'price'   => 'You pay the provider',
+				'tone'    => 'plain',
+				'title'   => 'Email accounts',
+				'text'    => 'A real inbox at your domain. Use any provider. We recommend ' . $fastmail . '.',
+				'two_way' => true,
+				'flow'    => [
+					[ 'icon' => 'at', 'name' => 'You send and receive as', 'sub' => 'name@yourdomain.com' ],
+					[ 'icon' => 'cloud', 'name' => 'Your email provider', 'sub' => 'hosts your inbox' ],
+					[ 'icon' => 'mail', 'name' => 'Everyone else', 'sub' => 'sees your domain' ],
+				],
+				'note'    => 'We help you get started and connect the provider to your domain.',
+			],
+			[
+				'id'      => 'website',
+				'price'   => 'Included with hosting',
+				'tone'    => 'good',
+				'title'   => 'Website email',
+				'text'    => 'Contact forms, receipts and password resets sent by your website.',
+				'two_way' => false,
+				'flow'    => [
+					[ 'icon' => 'site', 'name' => 'Your website', 'sub' => 'sends a message' ],
+					[ 'icon' => 'anchor', 'name' => 'Anchor Hosting', 'sub' => 'sends it with Mailgun', 'anchor' => true ],
+					[ 'icon' => 'mail', 'name' => 'Any inbox', 'sub' => 'yours or a customer\'s' ],
+				],
+				'note'    => 'Mailgun is a dedicated sending service, so messages are far less likely to end up in spam.',
+			],
+		],
+		'scope'   => [
+			'eyebrow' => 'At a glance',
+			'title'   => 'The short version.',
+			'do'      => [
+				'title' => 'We do',
+				'items' => [
+					[ 'title' => 'Forward email for free.', 'text' => 'Send info@yourdomain.com to one inbox or several.' ],
+					[ 'title' => 'Help you set up email accounts.', 'text' => 'Fastmail, Google Workspace or any other provider.' ],
+					[ 'title' => 'Make the domain and DNS changes.', 'text' => 'They point your domain at the provider you picked.' ],
+					[ 'title' => 'Send your website\'s email.', 'text' => 'Mailgun is included with your hosting.' ],
+				],
+			],
+			'dont'    => [
+				'title' => 'We don\'t',
+				'items' => [
+					[ 'title' => 'Host email.', 'text' => 'Use a reputable email provider for that. We recommend Fastmail.' ],
+					[ 'title' => 'Move your old email.', 'text' => 'Copying messages, contacts or calendars from an old provider is up to you and your new one.' ],
+					[ 'title' => 'Bill you for email accounts.', 'text' => 'You own the account and pay the provider directly.' ],
+					[ 'title' => 'Run your inbox.', 'text' => 'Passwords, storage and spam settings stay with your provider.' ],
+				],
+			],
+		],
+		// Mirrors the Email forwarding tab on a domain in CaptainCore Manager.
+		'diy'     => [
+			'eyebrow' => 'Email forwarding',
+			'title'   => 'Set up forwards yourself.',
+			'text'    => 'Forwarding is built into your Anchor Hosting dashboard. Add, change or remove an address whenever you like.',
+			'url'     => 'anchor.host/account/domains',
+			'domain'  => 'yourdomain.com',
+			'tabs'    => [ 'DNS', 'Registrar', 'Email forwarding', 'Sending' ],
+			'tab'     => 'Email forwarding',
+			'rows'    => [
+				[ 'from' => 'info@yourdomain.com', 'to' => 'you@gmail.com', 'status' => 'Verified' ],
+				[ 'from' => 'sales@yourdomain.com', 'to' => 'you@gmail.com, teammate@example.com', 'status' => 'Verified' ],
+			],
+			'add'     => [ 'alias' => 'billing', 'to' => 'bookkeeper@example.com' ],
+			'steps'   => [
+				[ 'title' => 'Open your domain.', 'text' => 'Sign in, go to Domains and pick the one you want.' ],
+				[ 'title' => 'Activate forwarding.', 'text' => 'It\'s on the Email forwarding tab. Already get email at this domain? Ask us first, because forwarding replaces it.' ],
+				[ 'title' => 'Add a forward.', 'text' => 'Type the address you want and the inbox it should go to.' ],
+			],
+			'chat'    => [
+				'title'  => 'Rather have us do it?',
+				'text'   => 'Message us on live chat with the address you want and where it should go. We\'ll set it up for you.',
+				'button' => 'Message us on live chat',
+				'href'   => '/account/support/',
+			],
+		],
+		'setup'   => [
+			'eyebrow' => 'Email accounts',
+			'title'   => 'Setting up an email account.',
+			'steps'   => [
+				[
+					'who'   => 'You',
+					'title' => 'Pick a provider.',
+					'text'  => 'We recommend ' . $fastmail . '. Google Workspace is a good choice too, especially if you already work in Google Docs and Calendar.',
+				],
+				[
+					'who'   => 'You',
+					'title' => 'Create the account.',
+					'text'  => 'Sign up and enter your billing details with the provider. The account is yours, not ours.',
+				],
+				[
+					'who'   => 'Anchor Hosting',
+					'title' => 'We connect your domain.',
+					'text'  => 'Give us access and we add the DNS records, then make sure your email is working.',
+				],
+			],
+		],
+		'faq_title' => 'Email questions.',
+		'faq'     => [
+			[
+				'q' => 'Can I send as name@yourdomain.com with forwarding?',
+				'a' => 'No. Forwarding only brings email in. To send from your domain you need an email account with a provider like ' . $fastmail . ' or Google Workspace.',
+			],
+			[
+				'q' => 'Can I use forwarding and email accounts on the same domain?',
+				'a' => 'It\'s one or the other. A domain delivers its email to one place. Once you have email accounts, extra addresses like info@yourdomain.com are set up with that provider instead.',
+			],
+			[
+				'q' => 'I don\'t know who handles my email now. Can you tell?',
+				'a' => 'Usually, yes. Send us your domain name. Its DNS records show where your email is delivered, so we can tell you which provider to contact.',
+			],
+			[
+				'q' => 'Will you move my old messages to a new provider?',
+				'a' => 'No. We change the domain and DNS records so new email arrives at your new provider. For old messages, use your new provider\'s import tools or ask their support team. Do that before you close the old account.',
+			],
+			[
+				'q' => 'Do I need an email account for my contact form to work?',
+				'a' => 'No. Your website sends its own email through Mailgun, and form messages can go to any address you like.',
+			],
+			[
+				'q' => 'Can my web designer handle this for me?',
+				'a' => 'Yes. They can help you pick a provider and create the account, then bring us in for the DNS records.',
+			],
+			[
+				'q' => 'How do I add or change a forward?',
+				'a' => 'Open your domain in the <a href="' . home_url( '/account/' ) . '">Anchor Hosting dashboard</a> and go to Email forwarding. Or <a href="' . home_url( '/account/support/' ) . '">message us on live chat</a> and we\'ll do it for you.',
+			],
+		],
+		'close'   => [
+			'title'  => 'Not sure which one you need?',
+			'text'   => 'Tell us your domain and what you\'d like to do. We\'ll point you in the right direction.',
+			'button' => 'Ask about email',
 		],
 	] );
 }
