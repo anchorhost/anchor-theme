@@ -5,6 +5,21 @@ All notable changes to Anchor Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.17] — 2026-12-22
+
+### Added
+
+- An Email page layout (`template-parts/pages/email.php`, slug `email`): how
+  forwarding, email accounts and website email each work, what we do and
+  don't do, a mockup of the dashboard's Email forwarding tab with a live chat
+  button, and an FAQ. Copy lives in `anchor_email()`.
+- Email in the footer's Hosting column and in the command palette.
+
+### Changed
+
+- The home page answer to "Do you provide email hosting?" now covers free
+  forwarding, help with email accounts and Mailgun, and links to the page.
+
 ## [1.0.16] — 2026-12-04
 
 ### Changed
